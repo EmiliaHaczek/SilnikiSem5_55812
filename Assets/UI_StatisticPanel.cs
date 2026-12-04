@@ -3,13 +3,15 @@ using UnityEngine;
 
 public class UI_StatisticPanel : MonoBehaviour
 {
-    public PlayerHealth playerHealth;
     public TextMeshProUGUI healthText;
-    public PlayerCoin playerCoin;
     public TextMeshProUGUI coinText;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Awake()
     {
+        GameSession gameSession = GameSession.Instance;
+        PlayerHealth playerHealth = gameSession.Player.GetComponent<PlayerHealth>();
+        PlayerCoin playerCoin = gameSession.Player.GetComponent<PlayerCoin>();
+
         playerHealth.OnAddHealth += PlayerHealth_OnAddHealth;
         playerHealth.OnHealthInnit += PlayerHealth_OnHealthInnit;
         playerCoin.OnAddCoin += PlayerCoin_OnAddCoin;
